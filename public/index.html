@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>학부모 상담 주간 상담 예약</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <header class="header">
+          <p class="eyebrow">안산강서고</p>
+          <h1>1-2 학부모 상담 주간 상담 예약</h1>
+        </header>
+
+        <form id="bookingForm" class="form">
+          <div class="intro">
+            안녕하세요. 1-2 담임입니다.<br>
+            본교는 <span class="intro-emphasis">5월 11일(월)-5월 14일(목)</span>에 학부모 상담 주간을 운영합니다.<br>
+            상담은 기본적으로 <span class="intro-emphasis">9시부터 18시</span> 중 제가 수업이 없는 시간에 <span class="intro-emphasis">전화 또는 방문</span>으로 진행되며, 원활한 상담 진행을 위해 1회 상담 시간은 <span class="intro-emphasis">최대 50분</span>으로 운영됩니다.<br>
+            <span class="intro-emphasis">상담을 희망하시는 부모님</span>들께서는 아래에서 학생 이름을 선택하고 상담 희망 날짜와 시간을 예약해 주시면 확인 후 안내 문자를 드릴 예정입니다.<br>
+            학부모 상담은 연중 수시 상담이 원칙입니다. 이 기간에 상담 시간을 내기 어려운 부모님들 중 상담을 희망하시는 분들은 상담 주간과 무관하게 언제든지 편하게 연락 주시기 바랍니다.
+          </div>
+
+          <label class="field">
+            <span>학생 이름</span>
+            <select id="student" name="student" required>
+              <option value="">학생을 선택하세요</option>
+            </select>
+          </label>
+
+          <div id="existingBox" class="existing hidden"></div>
+
+          <label id="pinField" class="field hidden">
+            <span>PIN</span>
+            <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" placeholder="숫자 4자리">
+            <small id="pinHint">이후 예약 시간 변경이나 취소를 원하는 경우에 필요한 숫자 4자리를 입력하세요.</small>
+          </label>
+
+          <div class="field">
+            <span>관계</span>
+            <div id="relationGroup" class="segmented" role="radiogroup" aria-label="관계"></div>
+          </div>
+
+          <label id="otherRelationField" class="field hidden">
+            <span>기타 관계</span>
+            <input id="relationOther" name="relationOther" type="text" maxlength="20" placeholder="예: 조모, 보호자">
+          </label>
+
+          <div class="field">
+            <span>날짜</span>
+            <div id="dateGroup" class="choices" role="radiogroup" aria-label="날짜"></div>
+          </div>
+
+          <div class="field">
+            <span>시간</span>
+            <div id="timeGroup" class="slot-grid" role="radiogroup" aria-label="시간"></div>
+          </div>
+
+          <div class="actions">
+            <button id="submitButton" type="submit">상담 신청 예약</button>
+            <button id="cancelButton" class="secondary hidden" type="button">기존 예약 취소</button>
+          </div>
+
+          <p id="message" class="message" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="/app.js?v=20260430-5" type="module"></script>
+  </body>
+</html>
